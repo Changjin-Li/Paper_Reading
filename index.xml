@@ -6,6 +6,12 @@
       <description>Last 10 notes on Paper Reading</description>
       <generator>Quartz -- quartz.jzhao.xyz</generator>
       <item>
+    <title>MagicDriveDiT: High-Resolution Long Video Generation for Autonomous Driving with Adaptive Control</title>
+    <link>https://changjin-li.github.io/Paper_Reading/Papers/2411-MagicDriveDiT</link>
+    <guid>https://changjin-li.github.io/Paper_Reading/Papers/2411-MagicDriveDiT</guid>
+    <description><![CDATA[ Summary 驾驶视频生成的两个瓶颈是分辨率与时域长度，而把 DiT + 3D VAE 这套标准框架搬到驾驶场景时，几何控制会失效：3D VAE 在时间维压 4 倍，T 帧条件对应 T/f 个 latent，原来为 2D latent 设计的逐帧控制信号与 latent 不再对齐。MagicDriveDiT 的做法是给每类条件重做时空编码器（地图走对齐 3D VAE 的时序下采样，3D box 走 padding + 时序 Transformer + RoPE），再用 MVDiT block 加跨视角注意力，配合「图像 → 短视频 → 高分辨率长视频」的三阶段渐进训练与变长变分辨率混合训练。... ]]></description>
+    <pubDate>Tue, 01 Dec 2026 15:25:27 GMT</pubDate>
+  </item><item>
     <title>Spatial Retrieval Augmented Autonomous Driving</title>
     <link>https://changjin-li.github.io/Paper_Reading/Papers/2512-SpatialRetrievalAD</link>
     <guid>https://changjin-li.github.io/Paper_Reading/Papers/2512-SpatialRetrievalAD</guid>
@@ -59,12 +65,6 @@
     <guid>https://changjin-li.github.io/Paper_Reading/Papers/2610-PlanWAM</guid>
     <description><![CDATA[ Summary 现有驾驶 world model 都在研究”怎么预测未来”和”怎么用未来”，却很少有人问哪种未来表示对规划真正有用——用像素重建或 DINO/JEPA/BEV 特征定义的未来潜空间，与轨迹决策目标之间存在错配。PlanWAM 把未来建模重述为 planning-oriented predictive representation learning：训练时用一个只看得到 GT 未来帧的 privileged posterior，把未来潜表示直接挂在轨迹生成与轨迹选择的损失上，使它被规划目标”塑形”；再用 Hindsight-to-Foresight Distillation 把这... ]]></description>
     <pubDate>Tue, 17 Nov 2026 03:37:50 GMT</pubDate>
-  </item><item>
-    <title>RiSE-Drive: Risk-Sensitive Long-Horizon Candidate Evaluation for End-to-End Autonomous Driving</title>
-    <link>https://changjin-li.github.io/Paper_Reading/Papers/2611-RiSEDrive</link>
-    <guid>https://changjin-li.github.io/Paper_Reading/Papers/2611-RiSEDrive</guid>
-    <description><![CDATA[ Summary 候选式端到端规划里，评估器把候选质量压成一个确定性标量，于是”名义分数接近、但其中一条藏着灾难性尾部”的情况无法被区分。RiSE-Drive 只改评估阶段：先用未来条件生成器给出 L=4 条分支，对每个候选-分支对做潜空间后果传播（GRU 式逐步更新，把逐时刻结果与终止结果按 \gamma=0.99 折扣累加成一条长期结果样本），用 M=10 个有序分位数估计该候选的结果分布，最后按均值 − 尾部缺口 − 跨条件波动排序。在完全对齐的 DrivoR 管线上，只增加 0.1M 可训练参数（18.8M → 18.9M）就把 NAVSIM-v1 navtest PDMS 从 93.1... ]]></description>
-    <pubDate>Mon, 16 Nov 2026 03:36:28 GMT</pubDate>
   </item>
     </channel>
   </rss>
