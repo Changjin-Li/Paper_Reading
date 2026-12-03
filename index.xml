@@ -6,6 +6,12 @@
       <description>Last 10 notes on Paper Reading</description>
       <generator>Quartz -- quartz.jzhao.xyz</generator>
       <item>
+    <title>TerraTransfer++: Demonstration-Free End-to-End Planner</title>
+    <link>https://changjin-li.github.io/Paper_Reading/Papers/2610-TerraTransferPP</link>
+    <guid>https://changjin-li.github.io/Paper_Reading/Papers/2610-TerraTransferPP</guid>
+    <description><![CDATA[ Summary 端到端驾驶的两条标准路线各有硬伤：模仿学习依赖车队日志，而日志对安全关键长尾的覆盖极薄（NHTSA 碰撞率约每 1.6 万小时一次）；图像闭环 RL 受渲染与视觉主干前向的成本限制，只能微调而非从零预训练。TerraTransfer++ 的解法是把”学开车”和”学看路”解耦：先在向量化仿真器 TerraZero 里用多智能体自博弈（PPO）训出一个不看图像的策略，再把它的 rollout 蒸馏成会出轨迹的 flow-matching teacher，最后用冻结的 DINOv3 + 轻量 adapter，把 teacher 的场景特征从图像里回归出来。全程不用任何人类轨迹做监督，... ]]></description>
+    <pubDate>Thu, 03 Dec 2026 03:19:15 GMT</pubDate>
+  </item><item>
     <title>WAM-Sim0.1: World Anchored Memory Meets Online RL for Consistent and Realistic Driving Simulation</title>
     <link>https://changjin-li.github.io/Paper_Reading/Papers/2611-WAMSim</link>
     <guid>https://changjin-li.github.io/Paper_Reading/Papers/2611-WAMSim</guid>
@@ -59,12 +65,6 @@
     <guid>https://changjin-li.github.io/Paper_Reading/Papers/2611-NegWAM</guid>
     <description><![CDATA[ Summary WAM 的动作分支仍由专家轨迹 imitation 主导，因此**“离专家很近但实际不安全”的那类轨迹从未被显式排除**——更强的世界建模并不自动产生安全边界。NegWAM 把这类近专家失败轨迹当作后训练信号，构造方式是从 GTRS 的 16K 轨迹词表里挑出与专家 ADE 在 [0.3,1.0) m、且用 NAVSIM v2 指标缓存判定为 0 EPDMS 的候选，形成场景专属负样本池；这些负样本同时以两种方式进入统一的 world-action DiT：作为排斥锚（distance-adaptive hinge 把一步解码轨迹推离），以及作为scene-conditione... ]]></description>
     <pubDate>Tue, 17 Nov 2026 03:51:46 GMT</pubDate>
-  </item><item>
-    <title>GuidedWAM: Training-Free Energy Guidance for World Action Models in Autonomous Driving</title>
-    <link>https://changjin-li.github.io/Paper_Reading/Papers/2611-GuidedWAM</link>
-    <guid>https://changjin-li.github.io/Paper_Reading/Papers/2611-GuidedWAM</guid>
-    <description><![CDATA[ Summary WAM 把驾驶策略与视觉世界模型耦合在同一个生成网络里，训练结束后驾驶目标就冻结了：想加”窄路多留边距&quot;&quot;行人周围更大净空&quot;&quot;分段限速”这类新目标，只能重新收集监督并重训十亿参数模型。GuidedWAM 把能量引导做成一个训练无关的控制通道：在每个采样步上，用冻结模型的一步干净估计 \hat\tau_0 评估可微能量，把它的梯度直接加到速度场上；由于梯度只对解析能量求、干净估计被 detach，整条链路只需要对冻结模型做前向。为了让这种 Jacobian-free 形式可用，论文给出三项稳定化措施——噪声水平上的梯形调度窗、逐能量归一化、... ]]></description>
-    <pubDate>Tue, 17 Nov 2026 03:45:49 GMT</pubDate>
   </item>
     </channel>
   </rss>
