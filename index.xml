@@ -9,8 +9,8 @@
     <title>Decision-Conditioned Retrieval: Indexing Driving Memory by the Decision, Not the Location</title>
     <link>https://changjin-li.github.io/Paper_Reading/Ideas/DecisionConditionedRetrieval-WM</link>
     <guid>https://changjin-li.github.io/Paper_Reading/Ideas/DecisionConditionedRetrieval-WM</guid>
-    <description><![CDATA[ 任务定义 要研究的问题：驾驶记忆检索的相关性应该由当前位置定义，还是由当前决策定义？ 现有记忆方法（Spatial Retrieval、PriorEye、WAM-Sim 的场景记忆、MemAnchorWorld 的锚点检索）基本以位姿/位置为默认索引：先按”我在哪”取回信息，再交给模型使用。这个假设隐含了一件事——“该记什么”由位置决定。但规划真正要问的是”如果我在这里做这个动作，通常会发生什么”，这是一个决策问题，不是位置问题。 本 idea 的任务：把检索从位置索引改成决策条件化索引，并且把存储端一起改——记忆条目必须携带该决策的历史结果，否则查询端换了也没有东西可匹配。 两条研究问题： ... ]]></description>
-    <pubDate>Thu, 03 Dec 2026 03:28:38 GMT</pubDate>
+    <description><![CDATA[ 0. ]]></description>
+    <pubDate>Thu, 03 Dec 2026 03:42:29 GMT</pubDate>
   </item><item>
     <title>TerraTransfer++: Demonstration-Free End-to-End Planner</title>
     <link>https://changjin-li.github.io/Paper_Reading/Papers/2610-TerraTransferPP</link>
