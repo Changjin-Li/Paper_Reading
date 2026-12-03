@@ -6,6 +6,12 @@
       <description>Last 10 notes on Paper Reading</description>
       <generator>Quartz -- quartz.jzhao.xyz</generator>
       <item>
+    <title>MemAnchorWorld: A Sparse World Model with Horizon-Conditioned Memory Retrieval for Autonomous Driving</title>
+    <link>https://changjin-li.github.io/Paper_Reading/Papers/2611-MemAnchorWorld</link>
+    <guid>https://changjin-li.github.io/Paper_Reading/Papers/2611-MemAnchorWorld</guid>
+    <description><![CDATA[ Summary 稀疏占用世界模型用少量演化 query 表示场景，但历史信息只靠递推状态隐式携带：编码时丢掉的局部几何与语义在 rollout 中无法恢复，误差沿时间步累积。MemAnchorWorld 把历史观测单独存成一个 memory bank，在每个预测时刻按”有效年龄 + 语义可靠性 + 几何/语义相关性”检索历史 query 与其局部点，作为 memory anchor 修正当前预测；再用一个按任务与预测时域联合门控的残差点适配器，分别校正语义、占用置信度与空间位置。Occ3D-nuScenes 上 1–3 s 平均 mIoU 13.55%、IoU 22.84%，比 SparseW... ]]></description>
+    <pubDate>Thu, 03 Dec 2026 02:22:40 GMT</pubDate>
+  </item><item>
     <title>MagicDriveDiT: High-Resolution Long Video Generation for Autonomous Driving with Adaptive Control</title>
     <link>https://changjin-li.github.io/Paper_Reading/Papers/2411-MagicDriveDiT</link>
     <guid>https://changjin-li.github.io/Paper_Reading/Papers/2411-MagicDriveDiT</guid>
@@ -59,12 +65,6 @@
     <guid>https://changjin-li.github.io/Paper_Reading/Papers/2611-LatentWAMPP</guid>
     <description><![CDATA[ Summary 现有 WAM 大多只监督”预测的未来状态”或”最终动作”，夹在中间的 world representation 与 action representation 只被这些输出目标间接约束。Latent-WAM++ 的主张是给每种表示的监督匹配它在规划中的角色：WoRC 用 scene-ego 未来潜预测 + SIGReg 分布正则 + 冻结几何先验，得到”可预测、不塌缩、带几何”的世界表示（并去掉 EMA target encoder）；TrajMF 直接预测干净轨迹、但在 Improved MeanFlow 的诱导速度空间施加监督，一步采样出 K_p 条多模态 proposal... ]]></description>
     <pubDate>Tue, 17 Nov 2026 03:41:59 GMT</pubDate>
-  </item><item>
-    <title>PlanWAM: Planning-Shaped Future Representations for End-to-End Autonomous Driving</title>
-    <link>https://changjin-li.github.io/Paper_Reading/Papers/2610-PlanWAM</link>
-    <guid>https://changjin-li.github.io/Paper_Reading/Papers/2610-PlanWAM</guid>
-    <description><![CDATA[ Summary 现有驾驶 world model 都在研究”怎么预测未来”和”怎么用未来”，却很少有人问哪种未来表示对规划真正有用——用像素重建或 DINO/JEPA/BEV 特征定义的未来潜空间，与轨迹决策目标之间存在错配。PlanWAM 把未来建模重述为 planning-oriented predictive representation learning：训练时用一个只看得到 GT 未来帧的 privileged posterior，把未来潜表示直接挂在轨迹生成与轨迹选择的损失上，使它被规划目标”塑形”；再用 Hindsight-to-Foresight Distillation 把这... ]]></description>
-    <pubDate>Tue, 17 Nov 2026 03:37:50 GMT</pubDate>
   </item>
     </channel>
   </rss>
