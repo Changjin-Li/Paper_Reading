@@ -6,6 +6,12 @@
       <description>Last 10 notes on Paper Reading</description>
       <generator>Quartz -- quartz.jzhao.xyz</generator>
       <item>
+    <title>WAM-Sim0.1: World Anchored Memory Meets Online RL for Consistent and Realistic Driving Simulation</title>
+    <link>https://changjin-li.github.io/Paper_Reading/Papers/2611-WAMSim</link>
+    <guid>https://changjin-li.github.io/Paper_Reading/Papers/2611-WAMSim</guid>
+    <description><![CDATA[ Summary 自回归驾驶世界模型在长 rollout 上会出现三种系统性退化：结构漂移（道路几何与背景脱离真实地理）、身份漂移（交通参与者外观/类别/跟踪 ID 突变）、质量衰减（误差递归累积）。WAM-Sim 的诊断是：根因不在上下文窗口长度，而在条件信号是”逐帧/逐块瞬时”的，没有持久状态。于是它把记忆做成三层世界锚定记忆——位姿对齐的 HD 地图 token（结构）、按地理位置检索的参考图 token（场景，只读）、按 track ID 写入一次的外观 bank（实例）；再用 Drive DiffusionNFT 在线流匹配 RL 在自生成 rollout 上恢复画质与物理合理性。nu... ]]></description>
+    <pubDate>Thu, 03 Dec 2026 02:27:06 GMT</pubDate>
+  </item><item>
     <title>MemAnchorWorld: A Sparse World Model with Horizon-Conditioned Memory Retrieval for Autonomous Driving</title>
     <link>https://changjin-li.github.io/Paper_Reading/Papers/2611-MemAnchorWorld</link>
     <guid>https://changjin-li.github.io/Paper_Reading/Papers/2611-MemAnchorWorld</guid>
@@ -59,12 +65,6 @@
     <guid>https://changjin-li.github.io/Paper_Reading/Papers/2611-GuidedWAM</guid>
     <description><![CDATA[ Summary WAM 把驾驶策略与视觉世界模型耦合在同一个生成网络里，训练结束后驾驶目标就冻结了：想加”窄路多留边距&quot;&quot;行人周围更大净空&quot;&quot;分段限速”这类新目标，只能重新收集监督并重训十亿参数模型。GuidedWAM 把能量引导做成一个训练无关的控制通道：在每个采样步上，用冻结模型的一步干净估计 \hat\tau_0 评估可微能量，把它的梯度直接加到速度场上；由于梯度只对解析能量求、干净估计被 detach，整条链路只需要对冻结模型做前向。为了让这种 Jacobian-free 形式可用，论文给出三项稳定化措施——噪声水平上的梯形调度窗、逐能量归一化、... ]]></description>
     <pubDate>Tue, 17 Nov 2026 03:45:49 GMT</pubDate>
-  </item><item>
-    <title>Latent-WAM++: Shaping World and Action Representations for End-to-End Autonomous Driving</title>
-    <link>https://changjin-li.github.io/Paper_Reading/Papers/2611-LatentWAMPP</link>
-    <guid>https://changjin-li.github.io/Paper_Reading/Papers/2611-LatentWAMPP</guid>
-    <description><![CDATA[ Summary 现有 WAM 大多只监督”预测的未来状态”或”最终动作”，夹在中间的 world representation 与 action representation 只被这些输出目标间接约束。Latent-WAM++ 的主张是给每种表示的监督匹配它在规划中的角色：WoRC 用 scene-ego 未来潜预测 + SIGReg 分布正则 + 冻结几何先验，得到”可预测、不塌缩、带几何”的世界表示（并去掉 EMA target encoder）；TrajMF 直接预测干净轨迹、但在 Improved MeanFlow 的诱导速度空间施加监督，一步采样出 K_p 条多模态 proposal... ]]></description>
-    <pubDate>Tue, 17 Nov 2026 03:41:59 GMT</pubDate>
   </item>
     </channel>
   </rss>
