@@ -6,6 +6,12 @@
       <description>Last 10 notes on Paper Reading</description>
       <generator>Quartz -- quartz.jzhao.xyz</generator>
       <item>
+    <title>CodeWAM: A Code World Action Model for End-to-End Autonomous Driving</title>
+    <link>https://changjin-li.github.io/Paper_Reading/Papers/2611-CodeWAM</link>
+    <guid>https://changjin-li.github.io/Paper_Reading/Papers/2611-CodeWAM</guid>
+    <description><![CDATA[ Summary 驾驶世界模型通常只预测”这个候选计划会通向什么未来”，却忽略了车辆能否平滑地执行到这个未来：当前车还在左转，立刻切一条右偏轨迹，虽然终点合理，过程会甩一下。CodeWAM 把可执行代码作为世界表示的一部分——用跟踪控制器 + 车辆状态转移把候选轨迹 roll out 成一条真实可执行的运动序列，再与上一帧计划、已记录的运动历史比较，得到”执行后果”；视觉世界模型则从多视角图像预测场景后果。两者合成联合效用选轨，且被选中的计划成为下一步的执行上下文，从而把连续决策显式串起来。NAVSIM v1 navtest 93.6 PDMS、v2 navtest 92.1 EPDMS、nav... ]]></description>
+    <pubDate>Thu, 03 Dec 2026 16:20:20 GMT</pubDate>
+  </item><item>
     <title>Decision-Conditioned Retrieval: Indexing Driving Memory by the Decision, Not the Location</title>
     <link>https://changjin-li.github.io/Paper_Reading/Ideas/DecisionConditionedRetrieval-WM</link>
     <guid>https://changjin-li.github.io/Paper_Reading/Ideas/DecisionConditionedRetrieval-WM</guid>
@@ -59,12 +65,6 @@
     <guid>https://changjin-li.github.io/Paper_Reading/Papers/2608-MomADv2</guid>
     <description><![CDATA[ Summary MomAD 把上一帧的 planning query 无条件传给当前帧，这在场景突变、时序断裂或导航命令切换时会把无效意图带进来。MomADv2 把”是否复用历史”做成一个显式的可靠性判定：维护一个以（命令，时序连续性 token）为键的记忆库，只保留命令一致、时序连续且非空的条目；再用按时间偏移对齐的轨迹距离在每个候选上找到历史对应项，按相似度与时间衰减加权，最后用一个可靠性门控把 SSM 输出的残差裁剪后注入当前 query。轨迹侧另加 Flow-Matching Trajectory Residual Refiner（FM-Ref）：把 planner 输出当作流匹配的起... ]]></description>
     <pubDate>Thu, 26 Nov 2026 03:48:33 GMT</pubDate>
-  </item><item>
-    <title>Don&#039;t Shake the Wheel: Momentum-Aware Planning in End-to-End Autonomous Driving</title>
-    <link>https://changjin-li.github.io/Paper_Reading/Papers/2503-MomAD</link>
-    <guid>https://changjin-li.github.io/Paper_Reading/Papers/2503-MomAD</guid>
-    <description><![CDATA[ Summary 端到端规划普遍采用 one-shot 多模态轨迹预测：每一帧独立生成候选、按分数取最高，缺少时间维度的约束，于是相邻帧会选到不同机动，表现为方向盘抖动。MomAD 把”动量”引入规划，拆成两层：trajectory momentum 用 Topological Trajectory Matching（TTM）在候选集中挑出与上一帧轨迹 Hausdorff 距离最小的一条，保证路径连续；perception momentum 用 Momentum Planning Interactor（MPI）把被选中的 planning query 与上一帧的多模态 planning quer... ]]></description>
-    <pubDate>Thu, 26 Nov 2026 03:38:16 GMT</pubDate>
   </item>
     </channel>
   </rss>
