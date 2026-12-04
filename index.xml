@@ -6,6 +6,12 @@
       <description>Last 10 notes on Paper Reading</description>
       <generator>Quartz -- quartz.jzhao.xyz</generator>
       <item>
+    <title>XMind: Thinking Twice via Cross-Memory Reasoning for LLM-Based Autonomous Driving</title>
+    <link>https://changjin-li.github.io/Paper_Reading/Papers/2611-XMind</link>
+    <guid>https://changjin-li.github.io/Paper_Reading/Papers/2611-XMind</guid>
+    <description><![CDATA[ Summary 记忆增强的 LLM 驾驶 agent 能复用过去经验，但交通条件一变，学到的修正就失效。XMind 的诊断有两条：现有记忆只记录已执行动作的结果，缺少”同一状态下其他动作会怎样”的证据；以及只要检索到相似场景就把记忆塞进推理，弱相关记忆反而干扰决策。它的解法是训练无关的”想两次”：用近期交通状态组成工作记忆先做初始决策，再用离线反事实验证过的情景记忆（risk capsule）交叉检查；只有当检索到的偏好动作与初始决策冲突时，才触发第二次 LLM 调用。Highway-env 上成功率 83.3–93.3%，比 RESPOND 平均高 6.6 个百分点；K-Risk 真实高风险... ]]></description>
+    <pubDate>Fri, 04 Dec 2026 04:00:54 GMT</pubDate>
+  </item><item>
     <title>CodeWAM: A Code World Action Model for End-to-End Autonomous Driving</title>
     <link>https://changjin-li.github.io/Paper_Reading/Papers/2611-CodeWAM</link>
     <guid>https://changjin-li.github.io/Paper_Reading/Papers/2611-CodeWAM</guid>
@@ -59,12 +65,6 @@
     <guid>https://changjin-li.github.io/Paper_Reading/Papers/2608-DriveVLAM0</guid>
     <description><![CDATA[ Summary VLA 驾驶模型会在相似场景上反复犯同样的错，因为训练完就没有”记住上次失败”的机制。DriveVLA-M0 建一个离线失败案例潜记忆库：用 oracle PDM 打分筛出低分场景，把检索键（静态地图特征 + 动态 agent 特征）、动作解码器的中间特征（语言嵌入、ego 嵌入、候选轨迹簇）与监督标签（专家轨迹 + 各候选的 oracle 子分数）一起存进去。检索键由一个专门训练的 Retrieve Model 产生，它用解耦的双 LoRA 分支分别学道路结构与 agent 布局，而不是直接用 VLM 的语言特征。推理时按地图与 agent 两路分别检索 top-k，命中相似... ]]></description>
     <pubDate>Thu, 26 Nov 2026 03:55:57 GMT</pubDate>
-  </item><item>
-    <title>MomADv2: Reliable Temporal Memory for End-to-End Autonomous Driving</title>
-    <link>https://changjin-li.github.io/Paper_Reading/Papers/2608-MomADv2</link>
-    <guid>https://changjin-li.github.io/Paper_Reading/Papers/2608-MomADv2</guid>
-    <description><![CDATA[ Summary MomAD 把上一帧的 planning query 无条件传给当前帧，这在场景突变、时序断裂或导航命令切换时会把无效意图带进来。MomADv2 把”是否复用历史”做成一个显式的可靠性判定：维护一个以（命令，时序连续性 token）为键的记忆库，只保留命令一致、时序连续且非空的条目；再用按时间偏移对齐的轨迹距离在每个候选上找到历史对应项，按相似度与时间衰减加权，最后用一个可靠性门控把 SSM 输出的残差裁剪后注入当前 query。轨迹侧另加 Flow-Matching Trajectory Residual Refiner（FM-Ref）：把 planner 输出当作流匹配的起... ]]></description>
-    <pubDate>Thu, 26 Nov 2026 03:48:33 GMT</pubDate>
   </item>
     </channel>
   </rss>
