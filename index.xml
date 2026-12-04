@@ -6,6 +6,18 @@
       <description>Last 10 notes on Paper Reading</description>
       <generator>Quartz -- quartz.jzhao.xyz</generator>
       <item>
+    <title>EvoAD: Self-Evolving Autonomous Driving via Latent World-Model Guided Post-hoc Reflection</title>
+    <link>https://changjin-li.github.io/Paper_Reading/Papers/2610-EvoAD</link>
+    <guid>https://changjin-li.github.io/Paper_Reading/Papers/2610-EvoAD</guid>
+    <description><![CDATA[ Summary 端到端驾驶模型部署后是冻结的：同一场景重复同一决策，失败只能靠重新采数据与重训。EvoAD 提出部署后自演化：把驾驶经验存进 BEV 特征记忆池，按几何与语义相似度检索；用冻结的潜世界模型在紧凑的规划导向空间里评估候选轨迹的未来后果；再把执行后的真实反馈（实验中用 PDMS）转成可复用的改进信号——从第二轮起，检索到的经验用来对上一轮选中的轨迹做残差修正，修正结果重新进入候选池评估。不改基座权重，只在测试时迭代。NAVSIM v1 上把 WoTE 从 88.3 提升到 93.4 PDMS，v2 从 84.2 提升到 91.5 EPDMS。 Problem &amp; Motiv... ]]></description>
+    <pubDate>Fri, 04 Dec 2026 04:27:48 GMT</pubDate>
+  </item><item>
+    <title>Abductive Real-Crash Elicitation for Egocentric Safe Planning</title>
+    <link>https://changjin-li.github.io/Paper_Reading/Papers/2612-AdversaPlan</link>
+    <guid>https://changjin-li.github.io/Paper_Reading/Papers/2612-AdversaPlan</guid>
+    <description><![CDATA[ Summary 现有安全反思（trajectory-level 或 memory-based）的风险监督来自规划器失败、扰动专家轨迹或自身经验，这些”看起来危险”的动作未必符合真实事故的因果结构，于是反思可能归因错误，甚至产生”良性场景急刹”这类安全悖论。Adversa-Plan 从真实 egocentric 事故视频里抽取因果假设：用 Qwen3VL-32B 把 4,629 段事故视频按因果链、行为与预防建议聚成 crash memory，用 VGGT-Ω 恢复自车运动、V-JEPA2 做”事故记忆-视频”预训练（CMVP），让 Risk-JEPA 预测器能想象与真实事故因果一致的风险演化；... ]]></description>
+    <pubDate>Fri, 04 Dec 2026 04:27:48 GMT</pubDate>
+  </item><item>
     <title>XMind: Thinking Twice via Cross-Memory Reasoning for LLM-Based Autonomous Driving</title>
     <link>https://changjin-li.github.io/Paper_Reading/Papers/2611-XMind</link>
     <guid>https://changjin-li.github.io/Paper_Reading/Papers/2611-XMind</guid>
@@ -53,18 +65,6 @@
     <guid>https://changjin-li.github.io/Paper_Reading/Papers/2512-SpatialRetrievalAD</guid>
     <description><![CDATA[ Summary 车载传感器的感知距离与视线都被限制，遮挡、逆光、夜间、雨雾下会明显退化；而人类司机可以”想起”这条路长什么样。论文把这种”回忆”做成一个新模态：按 ego 位姿从离线地理数据库（Google Maps 街景 + 卫星图）检索当前位置的图像，作为额外输入喂给模型。为了系统评估，作者用 Google Maps API 扩展 nuScenes 得到 nuScenes-Geography，并设计一个 model-agnostic 的 Spatial Retrieval Adapter（BEV 特征做 query、带 3D 位置编码的地理特征做 K/V 的 cross-attention... ]]></description>
     <pubDate>Thu, 26 Nov 2026 04:52:52 GMT</pubDate>
-  </item><item>
-    <title>Driving on Memory</title>
-    <link>https://changjin-li.github.io/Paper_Reading/Papers/2608-DrivingOnMemory</link>
-    <guid>https://changjin-li.github.io/Paper_Reading/Papers/2608-DrivingOnMemory</guid>
-    <description><![CDATA[ Summary 这篇不是提出更强的规划器，而是对评测做一次压力测试：把被评测场景的相机输入整个删掉，换成”同一位置、过去行驶记录”里的场景 token。检索到的记忆只含静态信息（道路布局、地点相关规律），拿不到当前交通状态。结果相当反直觉——在 NAVSIM v1 上 MemoryDrivoR 拿到 91.1 PDMS，接近相机版 DrivoR 的 93.7；NAVSIM v2 navhard 上 45.0 EPDMS 对 46.7。也就是说，不观察当前场景也能接近榜首。但在 Bench2Drive 上同样替换只得到 34.7 DS / 9.5% SR（相机版 61.0 / 30.5），Rea... ]]></description>
-    <pubDate>Thu, 26 Nov 2026 04:45:46 GMT</pubDate>
-  </item><item>
-    <title>DriveVLA-M0: Failure-Aware Memory Augmentation for Autonomous Driving</title>
-    <link>https://changjin-li.github.io/Paper_Reading/Papers/2608-DriveVLAM0</link>
-    <guid>https://changjin-li.github.io/Paper_Reading/Papers/2608-DriveVLAM0</guid>
-    <description><![CDATA[ Summary VLA 驾驶模型会在相似场景上反复犯同样的错，因为训练完就没有”记住上次失败”的机制。DriveVLA-M0 建一个离线失败案例潜记忆库：用 oracle PDM 打分筛出低分场景，把检索键（静态地图特征 + 动态 agent 特征）、动作解码器的中间特征（语言嵌入、ego 嵌入、候选轨迹簇）与监督标签（专家轨迹 + 各候选的 oracle 子分数）一起存进去。检索键由一个专门训练的 Retrieve Model 产生，它用解耦的双 LoRA 分支分别学道路结构与 agent 布局，而不是直接用 VLM 的语言特征。推理时按地图与 agent 两路分别检索 top-k，命中相似... ]]></description>
-    <pubDate>Thu, 26 Nov 2026 03:55:57 GMT</pubDate>
   </item>
     </channel>
   </rss>
